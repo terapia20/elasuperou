@@ -1,0 +1,23 @@
+{
+  "short_name": "Ela Superou",
+  "name": "Ela Superou",
+  "description": "Um aplicativo de apoio para mulheres superarem o fim de um relacionamento, com reflexões diárias, lições sobre as fases do término e ações práticas para a cura e o crescimento pessoal.",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/logo.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#F5F3FF",
+  "background_color": "#F5F3FF",
+  "scope": "/",
+  "orientation": "portrait-primary"
+}

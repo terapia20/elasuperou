@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ela Superou</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#F5F3FF" />
+    <link rel="apple-touch-icon" href="/logo.png">
+
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background: linear-gradient(135deg, #f5f3ff 0%, #e9d5ff 100%);
+        color: #374151; /* text-gray-700 */
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Estilos para o player de vídeo responsivo */
+      .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 */
+        height: 0;
+        overflow: hidden;
+      }
+      .video-container iframe,
+      .video-container object,
+      .video-container embed {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      
+      /* Estilos para a carta queimando */
+      @keyframes burn {
+        0% {
+          transform: scale(1) rotate(0deg);
+          box-shadow: 0 0 0 rgba(255, 87, 34, 0.5), inset 0 0 0 rgba(0,0,0,0);
+          opacity: 1;
+        }
+        20% {
+          box-shadow: 0 0 20px rgba(255, 87, 34, 0.7), inset 0 0 5px rgba(0,0,0,0.2);
+        }
+        100% {
+          transform: scale(0.8) rotate(5deg) translateY(20px);
+          box-shadow: 0 0 50px rgba(255, 87, 34, 0), inset -20px -20px 40px rgba(0,0,0,1);
+          opacity: 0;
+        }
+      }
+      .burning-letter-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+      }
+      .burning-letter-paper {
+        background-color: #fffbe8;
+        padding: 20px;
+        border: 1px solid #ddd;
+        font-family: 'Courier New', monospace;
+        color: #333;
+        white-space: pre-wrap;
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        min-height: 250px;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        animation: burn 5s forwards ease-in-out;
+      }
+
+      /* Estilos para a chuva de emojis */
+      .emoji-rain-emoji {
+        position: fixed;
+        bottom: -10%;
+        font-size: 2rem;
+        animation: rise 5s linear infinite;
+        opacity: 0;
+        user-select: none;
+        z-index: 9999;
+      }
+
+      @keyframes rise {
+        0% {
+          transform: translateY(0vh);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-115vh);
+          opacity: 0;
+        }
+      }
+
+      /* Estilos para o Pote da Gratidão */
+      .gratitude-jar-container {
+        position: relative;
+        width: 200px;
+        height: 250px;
+        margin: 20px auto;
+      }
+
+      .gratitude-jar {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 90%;
+        background: rgba(192, 178, 224, 0.2);
+        border: 4px solid rgba(167, 139, 250, 0.4);
+        border-bottom-left-radius: 90px;
+        border-bottom-right-radius: 90px;
+        border-top: none;
+        box-shadow: inset 0 -10px 15px rgba(0,0,0,0.05);
+      }
+
+      .gratitude-jar::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: -10px;
+        right: -10px;
+        height: 20px;
+        background: rgba(167, 139, 250, 0.3);
+        border-radius: 10px;
+        border: 4px solid rgba(167, 139, 250, 0.4);
+      }
+
+      .folded-note {
+        position: absolute;
+        width: 40px;
+        height: 25px;
+        border-radius: 4px;
+        box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+      .folded-note:hover {
+          transform: scale(1.1) rotate(0deg) !important;
+          z-index: 10;
+      }
+
+      /* Animação da nota sendo adicionada */
+      .note-animating {
+        position: absolute;
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+        padding: 1rem;
+        background-color: #fffbe8;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        font-family: 'Courier New', monospace;
+        animation: fold-and-drop 3s ease-in-out forwards;
+        z-index: 50;
+        white-space: pre-wrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      @keyframes fold-and-drop {
+        0% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1) rotateX(0deg);
+        }
+        20% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1) rotateX(90deg);
+          height: auto;
+        }
+        40% {
+          opacity: 1;
+          height: 25px; /* Altura da nota dobrada */
+          transform: translateX(-50%) scale(0.2) rotateX(0deg);
+        }
+        60% {
+          opacity: 1;
+          top: -50px; /* Posição acima do pote */
+        }
+        100% {
+          opacity: 0;
+          top: 150px; /* Posição dentro do pote */
+          transform: translateX(-50%) scale(0.15) rotateX(0deg) rotateZ(30deg);
+        }
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
